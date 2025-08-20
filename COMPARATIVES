@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparatives & Superlatives Worksheet</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .grammar-review {
+            background-color: #eef7ff;
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .grammar-review h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .rule {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .example {
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .section-title {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 25px 0 15px;
+            font-size: 1.3rem;
+        }
+        
+        .question {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #f0f5ff;
+            border-color: var(--primary);
+        }
+        
+        .option.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .option.correct {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        
+        .option.incorrect {
+            background-color: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 5px 0;
+            transition: border 0.3s;
+        }
+        
+        .input-field:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .input-field.correct {
+            border-color: var(--success);
+            background-color: #f0fff4;
+        }
+        
+        .input-field.incorrect {
+            border-color: var(--danger);
+            background-color: #fff0f0;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 10px 0;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+        }
+        
+        #check-button {
+            display: inline-block;
+            margin: 20px 10px 20px 0;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+        
+        #pdf-button {
+            display: inline-block;
+            background-color: var(--accent);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+        
+        #pdf-button:hover {
+            background-color: #c1121f;
+        }
+        
+        #results {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .decoration {
+            position: absolute;
+            opacity: 0.05;
+            font-size: 8rem;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .decoration-1 {
+            top: 50px;
+            right: 50px;
+            color: var(--primary);
+        }
+        
+        .decoration-2 {
+            bottom: 50px;
+            left: 50px;
+            color: var(--accent);
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: #e6fffa;
+            color: #234e52;
+            border: 1px solid #81e6d9;
+        }
+        
+        .feedback.incorrect {
+            background-color: #fff5f5;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+        
+        .button-container {
+            text-align: center;
+        }
+        
+        .student-name {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        #student-name-input {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            width: 300px;
+            max-width: 100%;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration decoration-1">Grammar</div>
+        <div class="decoration decoration-2">English</div>
+        
+        <header>
+            <h1>Comparatives & Superlatives</h1>
+            <p class="subtitle">Master the rules of comparison in English</p>
+            
+            <div class="student-name">
+                <input type="text" id="student-name-input" placeholder="Enter your name">
+            </div>
+        </header>
+        
+        <section class="grammar-review">
+            <h2>Grammar Review</h2>
+            
+            <div class="rule">
+                <h3>Comparatives → adjective + -er / more + adjective + than</h3>
+                <div class="example">"My house is bigger than yours."</div>
+                <div class="example">"English is more interesting than Math."</div>
+            </div>
+            
+            <div class="rule">
+                <h3>Superlatives → the + adjective + -est / the most + adjective</h3>
+                <div class="example">"She is the tallest in the class."</div>
+                <div class="example">"This movie is the most exciting of all."</div>
+            </div>
+            
+            <div class="rule">
+                <h3>Examples in Sentences</h3>
+                <p><strong>Affirmative:</strong></p>
+                <div class="example">"This book is better than that one."</div>
+                <div class="example">"Mount Everest is the highest mountain in the world."</div>
+                
+                <p><strong>Negative:</strong></p>
+                <div class="example">"This hotel is not cheaper than the other one."</div>
+                <div class="example">"He isn't the fastest runner in the group."</div>
+                
+                <p><strong>Interrogative:</strong></p>
+                <div class="example">"Is your car faster than mine?"</div>
+                <div class="example">"Who is the most intelligent student in class?"</div>
+            </div>
+        </section>
+        
+        <h2 class="section-title">1. Multiple Choice Questions</h2>
+        
+        <div class="question" id="q1">
+            <p>This hotel is __________ than that one.</p>
+            <div class="options">
+                <div class="option" data-value="a">a) cheap</div>
+                <div class="option" data-value="b">b) cheaper</div>
+                <div class="option" data-value="c">c) cheapest</div>
+                <div class="option" data-value="d">d) the cheapest</div>
+            </div>
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q2">
+            <p>February is the __________ month of the year.</p>
+            <div class="options">
+                <div class="option" data-value="a">a) shorter</div>
+                <div class="option" data-value="b">b) short</div>
+                <div class="option" data-value="c">c) shortest</div>
+                <div class="option" data-value="d">d) most short</div>
+            </div>
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q3">
+            <p>His car is not __________ than mine.</p>
+            <div class="options">
+                <div class="option" data-value="a">a) fast</div>
+                <div class="option" data-value="b">b) faster</div>
+                <div class="option" data-value="c">c) fastest</div>
+                <div class="option" data-value="d">d) the fastest</div>
+            </div>
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q4">
+            <p>Who is __________ student in the classroom?</p>
+            <div class="options">
+                <div class="option" data-value="a">a) the best</div>
+                <div class="option" data-value="b">b) better</div>
+                <div class="option" data-value="c">c) good</div>
+                <div class="option" data-value="d">d) more good</div>
+            </div>
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q5">
+            <p>Summer is usually __________ than winter.</p>
+            <div class="options">
+                <div class="option" data-value="a">a) hot</div>
+                <div class="option" data-value="b">b) hottest</div>
+                <div class="option" data-value="c">c) hotter</div>
+                <div class="option" data-value="d">d) most hot</div>
+            </div>
+            <div class="feedback"></div>
+        </div>
+        
+        <h2 class="section-title">2. Rewrite & Convert</h2>
+        
+        <div class="question" id="q6">
+            <p>Rewrite the sentence using superlative: "My house is big."</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q7">
+            <p>Rewrite the sentence using comparative: "This computer is slow."</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q8">
+            <p>Rewrite the sentence using negative comparative: "The movie is interesting."</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q9">
+            <p>Rewrite as interrogative comparative: "Your bike is fast."</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q10">
+            <p>Rewrite the sentence using superlative: "The classroom is noisy."</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <h2 class="section-title">3. Fill in the blanks</h2>
+        
+        <div class="question" id="q11">
+            <p>My room is __________ (clean) than yours.</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q12">
+            <p>This cake is the __________ (delicious) of all.</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q13">
+            <p>Today is __________ (hot) than yesterday.</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q14">
+            <p>That story is not __________ (funny) than the first one.</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q15">
+            <p>Who is the __________ (young) in your family?</p>
+            <input type="text" class="input-field" placeholder="Your answer">
+            <div class="feedback"></div>
+        </div>
+        
+        <h2 class="section-title">4. Creative Practice ✍️</h2>
+        
+        <div class="question" id="q16">
+            <p>Write 3 comparative sentences about your friends.</p>
+            <textarea placeholder="Your sentences here..."></textarea>
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q17">
+            <p>Write 3 superlative sentences about your city, school, or family.</p>
+            <textarea placeholder="Your sentences here..."></textarea>
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q18">
+            <p>Write 2 negative comparative sentences about food.</p>
+            <textarea placeholder="Your sentences here..."></textarea>
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="question" id="q19">
+            <p>Make 2 interrogative sentences using comparatives.</p>
+            <textarea placeholder="Your sentences here..."></textarea>
+            <div class="feedback"></div>
+        </div>
+        
+        <div class="button-container">
+            <button id="check-button">Check Answers</button>
+            <button id="pdf-button">Generate PDF with Answers</button>
+        </div>
+        
+        <div id="results">
+            <div class="score"></div>
+            <p>Great job! Keep practicing to master comparatives and superlatives.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize jsPDF
+        const { jsPDF } = window.jspdf;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Correct answers
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'c',
+                q3: 'b',
+                q4: 'a',
+                q5: 'c',
+                q6: ['my house is the biggest', 'my house is the largest'],
+                q7: ['this computer is slower', 'this computer is more slow'],
+                q8: ['the movie is not more interesting than', 'this movie is not more interesting than', 'the movie is less interesting than'],
+                q9: ['is your bike faster than mine?', 'is your bike faster?'],
+                q10: ['the classroom is the noisiest', 'the classroom is the most noisy'],
+                q11: ['cleaner'],
+                q12: ['most delicious', 'deliciousest'],
+                q13: ['hotter'],
+                q14: ['funnier'],
+                q15: ['youngest']
+            };
+            
+            // Set up multiple choice questions
+            const optionElements = document.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove any existing selections in this question
+                    const parentQuestion = this.closest('.question');
+                    parentQuestion.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Select this option
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Check answers button
+            document.getElementById('check-button').addEventListener('click', function() {
+                let score = 0;
+                const totalQuestions = 15; // Only the first 15 are graded
+                
+                // Check multiple choice questions (q1 to q5)
+                for (let i = 1; i <= 5; i++) {
+                    const question = document.getElementById(`q${i}`);
+                    const selectedOption = question.querySelector('.option.selected');
+                    const feedback = question.querySelector('.feedback');
+                    
+                    if (selectedOption) {
+                        if (selectedOption.dataset.value === correctAnswers[`q${i}`]) {
+                            selectedOption.classList.add('correct');
+                            feedback.textContent = 'Correct! Good job.';
+                            feedback.classList.add('correct');
+                            feedback.style.display = 'block';
+                            score++;
+                        } else {
+                            selectedOption.classList.add('incorrect');
+                            feedback.textContent = 'Incorrect. Try again!';
+                            feedback.classList.add('incorrect');
+                            feedback.style.display = 'block';
+                            
+                            // Show correct answer
+                            const correctOption = question.querySelector(`.option[data-value="${correctAnswers[`q${i}`]}"]`);
+                            correctOption.classList.add('correct');
+                        }
+                    } else {
+                        const feedback = question.querySelector('.feedback');
+                        feedback.textContent = 'Please select an answer.';
+                        feedback.classList.add('incorrect');
+                        feedback.style.display = 'block';
+                    }
+                }
+                
+                // Check text input questions (q6 to q15)
+                for (let i = 6; i <= 15; i++) {
+                    const question = document.getElementById(`q${i}`);
+                    const input = question.querySelector('.input-field');
+                    const feedback = question.querySelector('.feedback');
+                    const userAnswer = input.value.trim().toLowerCase();
+                    
+                    if (userAnswer) {
+                        const correctOptions = correctAnswers[`q${i}`];
+                        let isCorrect = false;
+                        
+                        if (Array.isArray(correctOptions)) {
+                            isCorrect = correctOptions.some(correct => userAnswer.includes(correct));
+                        } else {
+                            isCorrect = userAnswer.includes(correctOptions);
+                        }
+                        
+                        if (isCorrect) {
+                            input.classList.add('correct');
+                            feedback.textContent = 'Correct! Good job.';
+                            feedback.classList.add('correct');
+                            feedback.style.display = 'block';
+                            score++;
+                        } else {
+                            input.classList.add('incorrect');
+                            feedback.textContent = 'Incorrect. Try again!';
+                            feedback.classList.add('incorrect');
+                            feedback.style.display = 'block';
+                        }
+                    } else {
+                        feedback.textContent = 'Please provide an answer.';
+                        feedback.classList.add('incorrect');
+                        feedback.style.display = 'block';
+                    }
+                }
+                
+                // Show results
+                const results = document.getElementById('results');
+                const scoreElement = document.querySelector('.score');
+                scoreElement.textContent = `Your score: ${score}/${totalQuestions}`;
+                results.style.display = 'block';
+                
+                // Scroll to results
+                results.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Generate PDF button
+            document.getElementById('pdf-button').addEventListener('click', function() {
+                // Get student name
+                const studentName = document.getElementById('student-name-input').value || 'Student';
+                
+                // Create a new PDF document
+                const doc = new jsPDF();
+                
+                // Set title
+                doc.setFontSize(20);
+                doc.setTextColor(67, 97, 238);
+                doc.text('Comparatives & Superlatives Worksheet', 105, 20, { align: 'center' });
+                
+                // Add student name and date
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                doc.text(`Student: ${studentName}`, 20, 30);
+                doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 40);
+                
+                // Add line
+                doc.setDrawColor(67, 97, 238);
+                doc.line(20, 45, 190, 45);
+                
+                let yPosition = 60;
+                const pageHeight = doc.internal.pageSize.height;
+                const margin = 20;
+                
+                // Add questions and answers
+                doc.setFontSize(14);
+                doc.setTextColor(58, 12, 163);
+                doc.text('1. Multiple Choice Questions', margin, yPosition);
+                yPosition += 10;
+                
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                
+                // Multiple choice questions
+                for (let i = 1; i <= 5; i++) {
+                    const question = document.getElementById(`q${i}`);
+                    const questionText = question.querySelector('p').textContent;
+                    const selectedOption = question.querySelector('.option.selected');
+                    
+                    // Check if we need a new page
+                    if (yPosition > pageHeight - 40) {
+                        doc.addPage();
+                        yPosition = 20;
+                    }
+                    
+                    doc.text(`${i}. ${questionText}`, margin, yPosition);
+                    yPosition += 8;
+                    
+                    if (selectedOption) {
+                        doc.setTextColor(67, 97, 238);
+                        doc.text(`Answer: ${selectedOption.textContent}`, margin + 5, yPosition);
+                    } else {
+                        doc.setTextColor(255, 0, 0);
+                        doc.text('Answer: Not answered', margin + 5, yPosition);
+                    }
+                    
+                    yPosition += 12;
+                    doc.setTextColor(0, 0, 0);
+                }
+                
+                // Rewrite & Convert questions
+                if (yPosition > pageHeight - 40) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+                
+                doc.setFontSize(14);
+                doc.setTextColor(58, 12, 163);
+                doc.text('2. Rewrite & Convert', margin, yPosition);
+                yPosition += 10;
+                
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                
+                for (let i = 6; i <= 10; i++) {
+                    const question = document.getElementById(`q${i}`);
+                    const questionText = question.querySelector('p').textContent;
+                    const input = question.querySelector('.input-field');
+                    
+                    // Check if we need a new page
+                    if (yPosition > pageHeight - 40) {
+                        doc.addPage();
+                        yPosition = 20;
+                    }
+                    
+                    doc.text(`${i-5}. ${questionText}`, margin, yPosition);
+                    yPosition += 8;
+                    
+                    if (input.value) {
+                        doc.setTextColor(67, 97, 238);
+                        doc.text(`Answer: ${input.value}`, margin + 5, yPosition);
+                    } else {
+                        doc.setTextColor(255, 0, 0);
+                        doc.text('Answer: Not answered', margin + 5, yPosition);
+                    }
+                    
+                    yPosition += 12;
+                    doc.setTextColor(0, 0, 0);
+                }
+                
+                // Fill in the blanks questions
+                if (yPosition > pageHeight - 40) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+                
+                doc.setFontSize(14);
+                doc.setTextColor(58, 12, 163);
+                doc.text('3. Fill in the blanks', margin, yPosition);
+                yPosition += 10;
+                
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                
+                for (let i = 11; i <= 15; i++) {
+                    const question = document.getElementById(`q${i}`);
+                    const questionText = question.querySelector('p').textContent;
+                    const input = question.querySelector('.input-field');
+                    
+                    // Check if we need a new page
+                    if (yPosition > pageHeight - 40) {
+                        doc.addPage();
+                        yPosition = 20;
+                    }
+                    
+                    doc.text(`${i-10}. ${questionText}`, margin, yPosition);
+                    yPosition += 8;
+                    
+                    if (input.value) {
+                        doc.setTextColor(67, 97, 238);
+                        doc.text(`Answer: ${input.value}`, margin + 5, yPosition);
+                    } else {
+                        doc.setTextColor(255, 0, 0);
+                        doc.text('Answer: Not answered', margin + 5, yPosition);
+                    }
+                    
+                    yPosition += 12;
+                    doc.setTextColor(0, 0, 0);
+                }
+                
+                // Creative Practice questions
+                if (yPosition > pageHeight - 40) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+                
+                doc.setFontSize(14);
+                doc.setTextColor(58, 12, 163);
+                doc.text('4. Creative Practice', margin, yPosition);
+                yPosition += 10;
+                
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                
+                for (let i = 16; i <= 19; i++) {
+                    const question = document.getElementById(`q${i}`);
+                    const questionText = question.querySelector('p').textContent;
+                    const textarea = question.querySelector('textarea');
+                    
+                    // Check if we need a new page
+                    if (yPosition > pageHeight - 40) {
+                        doc.addPage();
+                        yPosition = 20;
+                    }
+                    
+                    doc.text(`${i-15}. ${questionText}`, margin, yPosition);
+                    yPosition += 8;
+                    
+                    if (textarea.value) {
+                        const splitAnswer = doc.splitTextToSize(`Answer: ${textarea.value}`, 170);
+                        doc.setTextColor(67, 97, 238);
+                        doc.text(splitAnswer, margin + 5, yPosition);
+                        yPosition += (splitAnswer.length * 6);
+                    } else {
+                        doc.setTextColor(255, 0, 0);
+                        doc.text('Answer: Not answered', margin + 5, yPosition);
+                        yPosition += 12;
+                    }
+                    
+                    doc.setTextColor(0, 0, 0);
+                }
+                
+                // Save the PDF
+                doc.save(`${studentName}-Comparatives-Superlatives-Worksheet.pdf`);
+            });
+        });
+    </script>
+</body>
+</html>
